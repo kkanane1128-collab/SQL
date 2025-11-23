@@ -1,0 +1,5 @@
+
+C:\Users\EF>"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqldump.exe" -u root -p testdb utilisateur > utilisateur_dump.sql
+Enter password: *******
+
+C:\Users\EF>

@@ -1,0 +1,108 @@
+C:\Users\EF>"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p
+Enter password: *******
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 32
+Server version: 8.4.6 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> CREATE DATABASE testdb
+    ->   CHARACTER SET utf8mb4
+    ->   COLLATE utf8mb4_unicode_ci;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> USE testdb;
+Database changed
+mysql> CREATE TABLE utilisateur (
+    ->   id    INT AUTO_INCREMENT PRIMARY KEY,
+    ->   nom   VARCHAR(50) NOT NULL,
+    ->   email VARCHAR(100) NOT NULL UNIQUE
+    -> ) ENGINE=InnoDB;
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> INSERT INTO utilisateur (nom, email) VALUES
+    ->   ('Alice', 'alice@example.com'),
+    ->   ('Bob',   'bob@example.com');
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM utilisateur;
++----+-------+-------------------+
+| id | nom   | email             |
++----+-------+-------------------+
+|  1 | Alice | alice@example.com |
+|  2 | Bob   | bob@example.com   |
++----+-------+-------------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT nom, email
+    -> FROM utilisateur
+    -> WHERE email LIKE '%@example.com';
++-------+-------------------+
+| nom   | email             |
++-------+-------------------+
+| Alice | alice@example.com |
+| Bob   | bob@example.com   |
++-------+-------------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT COUNT(*) AS total
+    -> FROM utilisateur;
++-------+
+| total |
++-------+
+|     2 |
++-------+
+1 row in set (0.00 sec)
+
+mysql> HELP SHOW DATABASES;
+Name: 'SHOW DATABASES'
+Description:
+Syntax:
+SHOW {DATABASES | SCHEMAS}
+    [LIKE 'pattern' | WHERE expr]
+
+SHOW DATABASES lists the databases on the MySQL server host. SHOW
+SCHEMAS is a synonym for SHOW DATABASES. The LIKE clause, if present,
+indicates which database names to match. The WHERE clause can be given
+to select rows using more general conditions, as discussed in
+https://dev.mysql.com/doc/refman/8.4/en/extended-show.html.
+
+You see only those databases for which you have some kind of privilege,
+unless you have the global SHOW DATABASES privilege. You can also get
+this list using the mysqlshow command.
+
+If the server was started with the --skip-show-database option, you
+cannot use this statement at all unless you have the SHOW DATABASES
+privilege.
+
+MySQL implements databases as directories in the data directory, so
+this statement simply lists directories in that location. However, the
+output may include names of directories that do not correspond to
+actual databases.
+
+Database information is also available from the INFORMATION_SCHEMA
+SCHEMATA table. See
+https://dev.mysql.com/doc/refman/8.4/en/information-schema-schemata-tab
+le.html.
+
+*Caution*:
+
+Because any static global privilege is considered a privilege for all
+databases, any static global privilege enables a user to see all
+database names with SHOW DATABASES or by examining the SCHEMATA table
+of INFORMATION_SCHEMA, except databases that have been restricted at
+the database level by partial revokes.
+
+URL: https://dev.mysql.com/doc/refman/8.4/en/show-databases.html
+
+mysql> DROP DATABASE testdb;
+Query OK, 1 row affected (0.02 sec)
+mysql> \q
+Bye
